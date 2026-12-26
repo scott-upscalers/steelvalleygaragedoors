@@ -42,14 +42,7 @@ blockquote .business-name:hover {
 }
 
 .header .header__logo {
-  position: relative;
   flex: none;
-  gap: 18px;
-}
-
-.header__logo-home {
-  display: flex;
-  align-items: center;
   gap: 4px;
 }
 
@@ -61,38 +54,6 @@ blockquote .business-name:hover {
 .header__logo-plate {
   width: 200px;
   height: auto;
-}
-
-.header__credit {
-  padding: 12px 0 12px 18px;
-  border-left: 1px solid color-mix(in srgb, var(--fg-color) 22%, transparent);
-  font-size: 14px;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
-.header__credit strong {
-  font-weight: 700;
-}
-
-.header__credit:hover strong {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-/* Small tablets: keep the credit clear of the phone button. */
-@media (max-width: 960px) {
-  .header .header__logo {
-    gap: 12px;
-  }
-
-  .header__logo-plate {
-    width: 160px;
-  }
-
-  .header__credit {
-    padding-left: 12px;
-  }
 }
 
 .header__pill-phone {
@@ -108,30 +69,8 @@ blockquote .business-name:hover {
     height: 60px;
   }
 
-  .header__logo-home {
-    align-items: flex-start;
-  }
-
   .header__logo-plate {
-    width: clamp(96px, 32vw, 132px);
-  }
-
-  /* No room beside the logo on phones, so the credit sits under the name plate. */
-  .header__credit {
-    position: absolute;
-    left: 50px;
-    bottom: 0;
-    padding: 0;
-    border: 0;
-    font-size: 11.5px;
-    line-height: 14px;
-  }
-
-  /* A taller touch area than the text itself. */
-  .header__credit::after {
-    content: "";
-    position: absolute;
-    inset: -6px -6px -10px;
+    width: clamp(96px, 32vw, 150px);
   }
 
   .header__actions {
@@ -510,6 +449,33 @@ blockquote .business-name:hover {
 
 .footer__credit a:hover {
   color: var(--accent);
+}
+
+.footer__built {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 1.5px solid var(--foreground);
+  border-radius: 99px;
+  color: var(--foreground);
+  font-size: 15px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.footer__built:hover {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.footer__built strong {
+  font-weight: 700;
+}
+
+.footer__built svg {
+  width: 14px;
+  height: 14px;
 }
 
 .footer .footer__eco-sub {

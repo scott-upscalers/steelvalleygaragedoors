@@ -5,7 +5,7 @@ import { AGENCY, BUSINESS, FULL_ADDRESS } from "@/content/business";
 import { servicesBySlug } from "@/content/services";
 import BusinessName from "../BusinessName";
 import Reveal from "../Reveal";
-import { ArrowRight, Plus } from "../icons";
+import { ArrowRight, ArrowUpRight, Plus } from "../icons";
 import FooterWordmark from "./FooterWordmark";
 
 const NAV = [
@@ -113,17 +113,17 @@ export default function Footer({ year }: { year: number }) {
           </Reveal>
         </div>
 
-        <Reveal delay={0.2}>
+        <Reveal delay={0.2} atPageEnd>
           <div className="footer__utility">
             <p className="footer__credit">
               © {year} <BusinessName />. All rights reserved.
             </p>
-            <p className="footer__credit">
-              Built by{" "}
-              <a href={AGENCY.url} target="_blank" rel="noopener">
-                {AGENCY.name}
-              </a>
-            </p>
+            <a href={AGENCY.url} target="_blank" rel="noopener" className="footer__built">
+              <span>
+                Built by <strong>{AGENCY.name}</strong>
+              </span>
+              <ArrowUpRight />
+            </a>
           </div>
         </Reveal>
       </div>

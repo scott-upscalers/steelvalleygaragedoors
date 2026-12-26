@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AGENCY, BUSINESS } from "@/content/business";
+import { BUSINESS } from "@/content/business";
 import Logo from "../Logo";
 import Rollie from "../Rollie";
 import { ArrowUpRight, Phone } from "../icons";
@@ -32,15 +32,10 @@ export default function Header({ menu, year }: { menu: MenuItem[]; year: number 
   return (
     <>
       <header className={headerClass}>
-        <div className="header__logo">
-          <Link href="/" className="header__logo-home" aria-label={`${BUSINESS.name}, home`}>
-            <Rollie sizes="60px" className="header__logo-rollie" eager />
-            <Logo sizes="200px" className="header__logo-plate" eager />
-          </Link>
-          <a href={AGENCY.url} target="_blank" rel="noopener" className="header__credit">
-            Built by <strong>{AGENCY.name}</strong>
-          </a>
-        </div>
+        <Link href="/" className="header__logo" aria-label={`${BUSINESS.name}, home`}>
+          <Rollie sizes="60px" className="header__logo-rollie" eager />
+          <Logo sizes="200px" className="header__logo-plate" eager />
+        </Link>
 
         <div className="header__actions">
           <ThemeToggle />
