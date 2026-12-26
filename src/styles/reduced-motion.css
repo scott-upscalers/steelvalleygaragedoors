@@ -1,0 +1,21 @@
+/* Visitors who ask for less motion get the finished state of every animation. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* Without JavaScript nothing would ever be revealed, so show it from the start. */
+@media (scripting: none) {
+  .reveal-up,
+  .reveal-up *,
+  .stat {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

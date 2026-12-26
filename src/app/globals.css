@@ -1,26 +1,27 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/base.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Template sections. Order matters: later files refine earlier ones. */
+@import "../styles/header.css";
+@import "../styles/hero.css";
+@import "../styles/services.css";
+@import "../styles/work.css";
+@import "../styles/stats.css";
+@import "../styles/company.css";
+@import "../styles/footer.css";
+@import "../styles/cta.css";
+@import "../styles/menu.css";
+@import "../styles/page-hero.css";
+@import "../styles/services-hub.css";
+@import "../styles/service-detail.css";
+@import "../styles/about.css";
+@import "../styles/contact.css";
+@import "../styles/dark.css";
+@import "../styles/motion.css";
+@import "../styles/reviews.css";
+@import "../styles/legal.css";
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* What this client needs on top of the template. */
+@import "../styles/steel-valley.css";
+@import "../styles/reduced-motion.css";

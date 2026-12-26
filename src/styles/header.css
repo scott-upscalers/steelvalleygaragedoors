@@ -1,0 +1,124 @@
+/* Header bar */
+.header {
+  --fg-color: var(--ink);
+  --bg-color: var(--paper);
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 250;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(16px, 2.5vw, 24px) clamp(20px, 4vw, 64px);
+  color: var(--fg-color);
+  background: transparent;
+  transition: background 0.35s ease, border-bottom 0.35s ease, backdrop-filter 0.35s ease, color 0.35s ease, opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.header.is-menu-open {
+  background: transparent;
+  border-bottom: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.header.is-menu-open .header__logo,
+.header.is-menu-open .header__icon-btn,
+.header.is-menu-open .header__pill {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.header.is-dark-header {
+  --fg-color: var(--paper);
+  --bg-color: var(--night);
+}
+
+.header.is-scrolled {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
+}
+
+.header.is-scrolled.is-dark-header {
+  background: transparent;
+  border-bottom: none;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.header.is-menu-open .header__logo {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.2vw, 16px);
+}
+
+.header__icon-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg-color);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, color 0.25s ease, opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.header__icon-btn:hover {
+  transform: scale(1.07);
+}
+
+.header__icon-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.header__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1.5px solid var(--fg-color);
+  background: transparent;
+  color: var(--fg-color);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.25s ease, opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.header__pill:hover {
+  background: var(--fg-color);
+  color: var(--bg-color);
+}
+
+.header__pill svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.3s ease;
+}
+
+.header__pill:hover svg {
+  transform: translate(2px, -2px);
+}

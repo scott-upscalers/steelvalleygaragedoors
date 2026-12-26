@@ -1,0 +1,79 @@
+/* Company teaser */
+.about {
+  background: var(--background);
+  color: var(--foreground);
+  padding: clamp(72px, 11vh, 150px) clamp(16px, 3.8vw, 72px);
+}
+
+.about__inner {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: clamp(36px, 6vw, 100px);
+  align-items: start;
+}
+
+.about__title {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.about__content {
+  max-width: 640px;
+}
+
+.about__lead {
+  font-size: clamp(18px, 1.7vw, 27px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+.about__text {
+  margin-top: 22px;
+  max-width: 60ch;
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.about__btn {
+  margin-top: clamp(24px, 3vw, 36px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--foreground);
+  background: transparent;
+  color: var(--foreground);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.25s ease;
+}
+
+.about__btn:hover {
+  background: var(--foreground);
+  color: var(--background);
+  transform: translateY(-2px);
+}
+
+.about__btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+}
+
+.about__btn:hover svg {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 760px) {
+  .about__inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

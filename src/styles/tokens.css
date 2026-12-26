@@ -1,0 +1,45 @@
+/*
+ * Brand colours, sampled from the client's logo artwork: lettering red, brushed
+ * steel, black, and the amber of the skyline. Change them here to restyle the site.
+ */
+:root {
+  --brand-red: #e00000; /* the lettering is #f80000; this is the closest shade that keeps small text readable */
+  --brand-red-bright: #ff4a4a; /* the same red, lightened to stay readable on black */
+  --brand-gold: #fdb913;
+  --brand-glow: #b45309;
+
+  --paper: #f4f5f7;
+  --ink: #0b0b0d;
+  --steel-100: #eceef1;
+  --steel-200: #e0e3e8;
+  --steel-300: #c3c7ce;
+  --steel-400: #9aa0aa;
+  --steel-500: #8d939d;
+  --steel-600: #5f646d;
+  --steel-900: #2a2e36;
+  --night: #0a0a0c;
+  --night-raised: #18181b;
+  --night-sunken: #111113;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --muted: var(--steel-600);
+  --accent: var(--brand-red);
+  --surface: #ffffff;
+  --hairline: rgba(0, 0, 0, 0.08);
+}
+
+/* Set on <html> by the theme button, and on single panels that are always dark. */
+[data-theme="dark"] {
+  --background: var(--night);
+  --foreground: var(--paper);
+  --muted: var(--steel-400);
+  --accent: var(--brand-red-bright);
+  --surface: var(--night-raised);
+  --hairline: rgba(255, 255, 255, 0.08);
+}
+
+::selection {
+  background: var(--brand-red);
+  color: #ffffff;
+}

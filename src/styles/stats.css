@@ -1,0 +1,338 @@
+/* Number cards */
+.stats {
+  background: var(--background);
+  color: var(--foreground);
+  padding: clamp(32px, 4vh, 64px) clamp(16px, 3.8vw, 72px) clamp(64px, 9vh, 120px);
+}
+
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(20px, 2.4vw, 32px);
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.stat--full {
+  grid-column: span 5;
+}
+
+.stat--narrow {
+  grid-column: span 2;
+}
+
+.stat--wide {
+  grid-column: span 3;
+}
+
+.stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: clamp(440px, 52vh, 580px);
+  padding: clamp(32px, 3.5vw, 54px);
+  border-radius: 36px;
+  overflow: hidden;
+  --card-progress: 0;
+  opacity: var(--card-progress);
+  transform: translate3d(0, 0, calc((1 - var(--card-progress)) * 100px));
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.stat[data-theme="accent"] {
+  background: var(--brand-red);
+  color: #ffffff;
+}
+
+.stat[data-theme="light"] {
+  background: #ffffff;
+  color: var(--foreground);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+}
+
+.stat__content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.stat--card-1 {
+  background: var(--ink) !important;
+}
+
+.stat--card-1 .stat__media-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.stat--card-1 .stat__media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 1 !important;
+}
+.stat--card-2 {
+  background: var(--steel-100);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.stat--card-2 .stat__content {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.stat--card-2 .stat__text {
+  max-width: 320px;
+  margin-left: 0;
+  text-align: left;
+}
+.stat--card-3 {
+  background: linear-gradient(135deg, var(--steel-900) 0%, var(--ink) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.stat--card-3 .stat__content {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.stat--card-3 .stat__text {
+  max-width: 320px;
+  margin-left: 0;
+  text-align: left;
+}
+
+.stat--card-3 .stat__num,
+.stat--card-3 .stat__num * {
+  color: #ffffff !important;
+}
+
+.stat--card-3 .stat__label {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+.stat--card-4 {
+  background: var(--steel-100);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.stat--card-4 .stat__content {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.stat--card-4 .stat__text {
+  max-width: 280px;
+  margin-left: 0;
+  text-align: left;
+}
+
+.stat--card-4 .stat__media-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.stat__title {
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  opacity: 0.9;
+  text-transform: none;
+}
+
+.stat[data-theme="dark"] .stat__title {
+  color: #ffffff;
+  opacity: 0.7;
+}
+
+.stat[data-theme="light"] .stat__title {
+  color: var(--ink);
+}
+
+.stat__tags-marquee {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 110%;
+  margin-left: -5%;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  padding: 4px 0;
+}
+
+.stat__tags-group {
+  display: flex;
+  gap: 8px;
+  animation: stat-tags-scroll 120s linear infinite;
+  padding-right: 8px;
+  will-change: transform;
+}
+
+.stat__tag-pill {
+  padding: 8px 16px;
+  background: #ffffff;
+  color: var(--ink);
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+@keyframes stat-tags-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.stat__media-img-container {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  overflow: hidden;
+  padding: clamp(10px, 1.2vw, 16px);
+}
+
+.stat__media-img-container--web {
+  top: 12%;
+  right: 12%;
+  width: clamp(64px, 7.5vw, 84px);
+  height: clamp(64px, 7.5vw, 84px);
+  transform: rotate(12deg);
+  z-index: 1;
+}
+
+.stat__media-img-container--gbp {
+  top: 38%;
+  right: 18%;
+  width: clamp(86px, 10vw, 114px);
+  height: clamp(86px, 10vw, 114px);
+  transform: rotate(-10deg);
+  z-index: 2;
+}
+
+@media (max-width: 860px) {
+  .stat__media-img-container--web {
+    right: 8%;
+    top: 15%;
+  }
+
+  .stat__media-img-container--gbp {
+    right: 14%;
+    top: 36%;
+  }
+}
+
+.stat__num {
+  font-size: clamp(3.2rem, 5.2vw, 4.8rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+.stat__label {
+  margin-top: 14px;
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.45;
+  opacity: 0.82;
+  font-weight: 500;
+}
+
+@media (max-width: 860px) {
+  .stats__grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stat--narrow,
+  .stat--wide,
+  .stat--full {
+    grid-column: auto;
+  }
+
+  .stat {
+    min-height: 180px;
+    padding: 16px 20px;
+    border-radius: 24px;
+    filter: none !important;
+    opacity: var(--card-progress);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+  .stat:nth-child(odd) {
+    transform: translate3d(calc((1 - var(--card-progress)) * -60px), 0, 0);
+  }
+  .stat:nth-child(even) {
+    transform: translate3d(calc((1 - var(--card-progress)) * 60px), 0, 0);
+  }
+  .stat--card-1 {
+    display: none;
+  }
+
+  .stat__title {
+    font-size: 13px;
+  }
+
+  .stat__tags-marquee {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .stat__tag-pill {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  .stat__num {
+    font-size: clamp(2rem, 8vw, 2.5rem);
+  }
+
+  .stat__label {
+    font-size: 13px;
+    margin-top: 4px;
+    line-height: 1.35;
+  }
+
+  .stat--card-4 .stat__text {
+    max-width: 70%;
+  }
+
+  .stat__media-img-container--web {
+    width: 44px;
+    height: 44px;
+    top: 12%;
+    right: 4%;
+  }
+
+  .stat__media-img-container--gbp {
+    width: 58px;
+    height: 58px;
+    top: 32%;
+    right: 8%;
+  }
+}
